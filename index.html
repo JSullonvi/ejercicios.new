@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicios 13-20 — Probabilidad (Soluciones paso a paso)</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --success: #10b981;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(15,23,42,0.06);
+      --transition: all 0.3s ease;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    
+    * { box-sizing: border-box }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 28px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+    
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      color: #1e293b;
+    }
+    
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    
+    main {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      padding: 12px 16px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+    
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(37,99,235,0.15);
+    }
+    
+    .btn.secondary:hover {
+      background: rgba(37, 99, 235, 0.05);
+    }
+    
+    .btn.success {
+      background: var(--success);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15,23,42,0.03);
+      transition: var(--transition);
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(15,23,42,0.08);
+    }
+    
+    .card h3 {
+      margin: 0 0 8px 0;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .card h3 .exercise-icon {
+      font-size: 1.2rem;
+    }
+    
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .planteamiento {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    
+    .solucion {
+      display: none;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(37,99,235,0.03), rgba(124,58,237,0.01));
+      border-radius: 10px;
+      border-left: 4px solid rgba(37,99,235,0.14);
+      margin-top: 16px;
+    }
+    
+    .solucion.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .solucion ol {
+      padding-left: 22px;
+      margin: 0;
+    }
+    
+    .solucion li {
+      margin-bottom: 8px;
+    }
+    
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(0,0,0,0.1);
+    }
+    
+    .answer-box {
+      background: rgba(16, 185, 129, 0.1);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      border-left: 4px solid var(--success);
+    }
+    
+    footer {
+      max-width: 1200px;
+      margin: 30px auto 20px;
+      padding: 16px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    
+    .copy-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: none;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--card);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .math-explanation {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .math-formula {
+      font-family: 'Times New Roman', serif;
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+      }
+      
+      .actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      main {
+        padding: 16px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .card {
+        padding: 16px;
+      }
+    }
+    
+    /* Dark mode styles */
+    body.dark-mode {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      color: #e2e8f0;
+    }
+    
+    body.dark-mode .planteamiento {
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    
+    body.dark-mode .solucion {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.5), rgba(30, 41, 59, 0.3));
+      border: 1px solid #334155;
+    }
+    
+    body.dark-mode .answer-box {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #065f46;
+    }
+    
+    body.dark-mode .small {
+      border-top: 1px dashed rgba(255,255,255,0.1);
+    }
+    
+    body.dark-mode .math-explanation {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+    
+    body.dark-mode .math-formula {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    
+    /* Print styles */
+    @media print {
+      .btn, .actions, .controls, .theme-toggle {
+        display: none !important;
+      }
+      
+      .solucion {
+        display: block !important;
+      }
+      
+      header {
+        border: none;
+        background: transparent;
+      }
+      
+      .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>Ejercicios 13–20 — Probabilidad</h1>
+        <p class="lead">Enunciados y soluciones paso a paso con fórmulas claras.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="printBtn">
+        <i class="fas fa-print"></i> Imprimir / Guardar PDF
+      </button>
+      <button class="btn secondary" id="toggleAll">
+        <i class="fas fa-eye"></i> Mostrar todas las soluciones
+      </button>
+    </div>
+  </header>
+  
+  <main>
+    <div class="controls">
+      <i class="fas fa-info-circle"></i>
+      <span class="small">Usa los botones dentro de cada ejercicio para ver/ocultar la solución paso a paso. Las fórmulas matemáticas se muestran con notación clara.</span>
+    </div>
+    
+    <section class="grid" id="exercises"></section>
+  </main>
+  
+  <footer>
+    <div>Diseñado para mostrar los ejercicios 13 a 20 con soluciones detalladas y fórmulas claras.</div>
+  </footer>
+  
+  <div class="copy-notification" id="copyNotification">
+    <i class="fas fa-check-circle"></i> Solución copiada al portapapeles
+  </div>
+  
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+
+  <script>
+    const exercises = [
+      {
+        id:13,
+        title:'Utilidad esperada de una póliza de seguro',
+        planteamiento:`La probabilidad de que un pequeño negocio sea destruido por incendio en un periodo de un año es <strong>p = 0.005</strong>. La compañía paga <strong>$10,000</strong> si hay incendio y cobra una prima de <strong>$250</strong>. ¿Cuál es la utilidad esperada por póliza?`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> Definimos la ganancia neta Y de la compañía:
+          </div>
+          <div class="math-formula">
+            • Si no hay incendio (probabilidad 0.995): Y = +250<br>
+            • Si hay incendio (probabilidad 0.005): Y = 250 - 10000 = -9,750
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Calculamos la esperanza matemática:
+          </div>
+          <div class="math-formula">
+            E[Y] = (1-p) × 250 + p × (250 - 10000)
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> Sustituimos los valores numéricos:
+          </div>
+          <div class="math-formula">
+            (1-p) × 250 = 0.995 × 250 = 248.75<br>
+            p × (250-10000) = 0.005 × (-9750) = -48.75
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 4:</strong> Sumamos los resultados:
+          </div>
+          <div class="math-formula">
+            E[Y] = 248.75 - 48.75 = 200
+          </div>
+          
+          <div class="answer-box">
+            <strong>Respuesta:</strong> La utilidad esperada por póliza es <strong>$200</strong>.
+          </div>`
+      },
+      {
+        id:14,
+        title:'Extracción de cuyos — media y varianza; pago total',
+        planteamiento:`Una caja contiene <strong>4 cuyos hembras</strong> y <strong>6 machos</strong> (total 10). Se extraen al azar 3 cuyos sin reemplazo.
+        <br>a) Hallar la media y la varianza del número de hembras escogidas.<br>
+        b) Si se paga S/.5 por cada hembra y S/.7 por cada macho, hallar la media y la varianza del pago total.`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> La variable X = número de hembras sigue una distribución hipergeométrica con:
+          </div>
+          <div class="math-formula">
+            N = 10 (total), K = 4 (hembras), n = 3 (extracciones)
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Fórmulas para distribución hipergeométrica:
+          </div>
+          <div class="math-formula">
+            Media: E[X] = n × (K/N)<br>
+            Varianza: Var(X) = n × (K/N) × ((N-K)/N) × ((N-n)/(N-1))
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> Calculamos la media:
+          </div>
+          <div class="math-formula">
+            E[X] = 3 × (4/10) = 3 × 0.4 = 1.2
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 4:</strong> Calculamos la varianza:
+          </div>
+          <div class="math-formula">
+            Var(X) = 3 × 0.4 × 0.6 × ((10-3)/(10-1)) = 3 × 0.24 × (7/9) ≈ 0.72 × 0.777 ≈ 0.56
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 5:</strong> Para el pago total (Y):
+          </div>
+          <div class="math-formula">
+            Si X hembras, entonces machos = 3 - X<br>
+            Y = 5 × X + 7 × (3 - X) = 21 - 2X
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 6:</strong> Calculamos media y varianza del pago:
+          </div>
+          <div class="math-formula">
+            E[Y] = 21 - 2 × E[X] = 21 - 2 × 1.2 = 18.6<br>
+            Var(Y) = (-2)² × Var(X) = 4 × 0.56 = 2.24
+          </div>
+          
+          <div class="answer-box">
+            <strong>Resultados:</strong> 
+            E[X] = 1.2, Var(X) = 0.56<br>
+            Pago: E[Y] = 18.6 (S/.) y Var(Y) = 2.24
+          </div>`
+      },
+      {
+        id:15,
+        title:'Función generatriz de momentos y característica (distribución discreta)',
+        planteamiento:`X tiene distribución con pmf f(x)=\frac{1}{8} x^3 para x=0,1,2,3. Determinar la función generatriz de momentos M_X(t) y la función característica φ_X(t).`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> Definición de la función generatriz de momentos:
+          </div>
+          <div class="math-formula">
+            M_X(t) = E[e^{tX}] = Σ e^{t x} f(x) para todos los x
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Sustituimos los valores (notar que 0³ = 0):
+          </div>
+          <div class="math-formula">
+            M_X(t) = (1/8)[e^{t×0}×0³ + e^{t×1}×1³ + e^{t×2}×2³ + e^{t×3}×3³]<br>
+            M_X(t) = (1/8)[0 + e^{t} + 8e^{2t} + 27e^{3t}]<br>
+            M_X(t) = (1/8)e^{t} + e^{2t} + (27/8)e^{3t}
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> La función característica es M_X(it):
+          </div>
+          <div class="math-formula">
+            φ_X(t) = M_X(it) = (1/8)e^{it} + e^{2it} + (27/8)e^{3it}
+          </div>
+          
+          <div class="answer-box">
+            <strong>Respuesta:</strong><br>
+            M_X(t) = (1/8)e^{t} + e^{2t} + (27/8)e^{3t}<br>
+            φ_X(t) = (1/8)e^{it} + e^{2it} + (27/8)e^{3it}
+          </div>`
+      },
+      {
+        id:16,
+        title:'MGF y función característica — distribución uniforme en (-a,a)',
+        planteamiento:`X tiene distribución uniforme continua en el intervalo (-a,a). Encontrar la función generatriz de momentos M_X(t) y la función característica φ_X(t).`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> Densidad de probabilidad para distribución uniforme:
+          </div>
+          <div class="math-formula">
+            f_X(x) = 1/(2a) para -a ≤ x ≤ a
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Función generatriz de momentos:
+          </div>
+          <div class="math-formula">
+            M_X(t) = E[e^{tX}] = ∫_{-a}^{a} e^{tx} × (1/(2a)) dx
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> Resolvemos la integral:
+          </div>
+          <div class="math-formula">
+            M_X(t) = (1/(2a)) × [e^{tx}/t]_{-a}^{a} = (1/(2a)) × (e^{ta} - e^{-ta})/t
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 4:</strong> Expresamos en términos de seno hiperbólico:
+          </div>
+          <div class="math-formula">
+            M_X(t) = sinh(ta)/(a t) (para t ≠ 0)<br>
+            Para t = 0, M_X(0) = 1 (por continuidad)
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 5:</strong> Función característica (usando que sinh(iu) = i sin(u)):
+          </div>
+          <div class="math-formula">
+            φ_X(t) = M_X(it) = sin(a t)/(a t)
+          </div>
+          
+          <div class="answer-box">
+            <strong>Respuesta:</strong><br>
+            M_X(t) = sinh(ta)/(a t)<br>
+            φ_X(t) = sin(a t)/(a t)
+          </div>`
+      },
+      {
+        id:17,
+        title:'Desigualdad de Chebyshev para proporciones (moneda justa)',
+        planteamiento:`Se lanza "n" veces una moneda bien equilibrada (p=0.5). Si X es el número de caras, determinar el menor valor de n tal que la desigualdad de Chebyshev implique
+        P(0.4 < X/n < 0.6) > 0.9.`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> Definimos la proporción:
+          </div>
+          <div class="math-formula">
+            p̂ = X/n
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Para p = 0.5:
+          </div>
+          <div class="math-formula">
+            E[p̂] = 0.5<br>
+            Var(p̂) = p(1-p)/n = 0.25/n
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> Queremos:
+          </div>
+          <div class="math-formula">
+            P(|p̂ - 0.5| < 0.1) > 0.9
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 4:</strong> Aplicamos la desigualdad de Chebyshev:
+          </div>
+          <div class="math-formula">
+            P(|p̂ - 0.5| ≥ ε) ≤ Var(p̂)/ε²
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 5:</strong> Con ε = 0.1:
+          </div>
+          <div class="math-formula">
+            P(|p̂ - 0.5| ≥ 0.1) ≤ (0.25/n)/(0.1)² = 25/n
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 6:</strong> Queremos que esta probabilidad sea menor que 0.1:
+          </div>
+          <div class="math-formula">
+            25/n < 0.1 ⇒ n > 25/0.1 = 250
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 7:</strong> El menor entero que cumple:
+          </div>
+          <div class="math-formula">
+            n = 251
+          </div>
+          
+          <div class="answer-box">
+            <strong>Respuesta:</strong> n_min = 251
+          </div>`
+      },
+      {
+        id:18,
+        title:'Intervalo que contiene al menos el 80% de observaciones (Chebyshev)',
+        planteamiento:`Una variable desconocida tiene media μ=200 y segundo momento E[X^2]=40100. ¿Entre qué valores se encontrarán al menos el 80% de las observaciones?`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> Calculamos la varianza:
+          </div>
+          <div class="math-formula">
+            Var(X) = E[X²] - μ² = 40100 - 200² = 40100 - 40000 = 100<br>
+            Desviación estándar σ = √100 = 10
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Aplicamos la desigualdad de Chebyshev:
+          </div>
+          <div class="math-formula">
+            P(|X - μ| < kσ) ≥ 1 - 1/k²
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> Queremos que esta probabilidad sea al menos 0.8:
+          </div>
+          <div class="math-formula">
+            1 - 1/k² ≥ 0.8 ⇒ 1/k² ≤ 0.2 ⇒ k² ≥ 5 ⇒ k ≥ √5 ≈ 2.236
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 4:</strong> Calculamos el intervalo:
+          </div>
+          <div class="math-formula">
+            μ ± kσ = 200 ± 10√5 ≈ 200 ± 22.36<br>
+            Intervalo: [177.64, 222.36]
+          </div>
+          
+          <div class="answer-box">
+            <strong>Respuesta:</strong> Al menos el 80% de las observaciones caerán en [177.64, 222.36]
+          </div>`
+      },
+      {
+        id:19,
+        title:'Intervalo centrado para la media a partir de una observación',
+        planteamiento:`En una distribución la varianza es 100. Se realiza una observación resultando el valor 205. Determinar un intervalo centrado (en la observación) para la media con probabilidad superior a 0.8 (interpretación con Chebyshev).`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> Varianza σ² = 100 ⇒ σ = 10
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Para probabilidad ≥ 0.8, usamos k = √5 ≈ 2.236
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> Radio del intervalo:
+          </div>
+          <div class="math-formula">
+            kσ = 10√5 ≈ 22.36
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 4:</strong> Si centramos en la observación X = 205:
+          </div>
+          <div class="math-formula">
+            Intervalo: [205 - 22.36, 205 + 22.36] = [182.64, 227.36]
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Nota:</strong> Esto no es un intervalo de confianza en sentido estrictamente estadístico; es la interpretación práctica común con Chebyshev.
+          </div>
+          
+          <div class="answer-box">
+            <strong>Respuesta práctica:</strong> [182.64, 227.36]
+          </div>`
+      },
+      {
+        id:20,
+        title:'¿Puede el 60% de los precios superar el doble de la media?',
+        planteamiento:`¿Es posible que el 60% de los ordenadores que se venden en España se vendan a un precio superior al doble del precio medio (2·μ)?`,
+        solucion:`
+          <div class="math-explanation">
+            <strong>Paso 1:</strong> Usamos la desigualdad de Markov para variables no negativas:
+          </div>
+          <div class="math-formula">
+            P(X ≥ a) ≤ E[X]/a
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 2:</strong> Si a = 2μ:
+          </div>
+          <div class="math-formula">
+            P(X ≥ 2μ) ≤ μ/(2μ) = 1/2 = 0.5
+          </div>
+          
+          <div class="math-explanation">
+            <strong>Paso 3:</strong> Interpretación del resultado:
+          </div>
+          <div class="math-formula">
+            Como máximo el 50% de los precios pueden ser ≥ 2μ
+          </div>
+          
+          <div class="answer-box">
+            <strong>Respuesta:</strong> No es posible; Markov impone P(X ≥ 2μ) ≤ 0.5, por tanto 0.6 no es admisible.
+          </div>`
+      }
+    ];
+
+    function createCard(ex) {
+      const div = document.createElement('article');
+      div.className = 'card';
+      div.innerHTML = `
+        <h3><i class="exercise-icon fas fa-pen"></i> Ejercicio ${ex.id}</h3>
+        <div class="meta"><i class="fas fa-question-circle"></i> Problema</div>
+        <div class="planteamiento">${ex.planteamiento}</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+          <button class="btn" data-id="${ex.id}">
+            <i class="fas fa-lightbulb"></i> Ver solución
+          </button>
+          <button class="btn secondary" data-copy="${ex.id}">
+            <i class="fas fa-copy"></i> Copiar solución
+          </button>
+        </div>
+        <div class="solucion" id="sol-${ex.id}">${ex.solucion}</div>
+      `;
+      return div;
+    }
+
+    function showCopyNotification() {
+      const notification = document.getElementById('copyNotification');
+      notification.style.display = 'flex';
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const icon = document.querySelector('#themeToggle i');
+      if (document.body.classList.contains('dark-mode')) {
+        icon.className = 'fas fa-sun';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        icon.className = 'fas fa-moon';
+        localStorage.setItem('theme', 'light');
+      }
+      
+      // Forzar reprocesamiento de MathJax al cambiar el tema
+      if (typeof MathJax !== 'undefined') {
+        MathJax.typeset();
+      }
+    }
+
+    function render() {
+      const container = document.getElementById('exercises');
+      exercises.forEach(ex => container.appendChild(createCard(ex)));
+
+      // Add event listeners to solution buttons
+      document.querySelectorAll('.card .btn[data-id]').forEach(b => b.addEventListener('click', (e) => {
+        const id = e.currentTarget.getAttribute('data-id');
+        const sol = document.getElementById('sol-' + id);
+        sol.classList.toggle('show');
+        const icon = e.currentTarget.querySelector('i');
+        if (sol.classList.contains('show')) {
+          e.currentTarget.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar solución';
+          e.currentTarget.classList.add('success');
+          
+          // Reprocess MathJax when solution is shown
+          if (typeof MathJax !== 'undefined') {
+            MathJax.typeset([sol]);
+          }
+        } else {
+          e.currentTarget.innerHTML = '<i class="fas fa-lightbulb"></i> Ver solución';
+          e.currentTarget.classList.remove('success');
+        }
+      }));
+
+      // Add event listeners to copy buttons
+      document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async (e) => {
+        const id = e.currentTarget.getAttribute('data-copy');
+        const sol = document.getElementById('sol-' + id);
+        const text = sol.innerText || sol.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          e.currentTarget.innerHTML = '<i class="fas fa-check"></i> Copiado';
+          showCopyNotification();
+          setTimeout(() => {
+            e.currentTarget.innerHTML = '<i class="fas fa-copy"></i> Copiar solución';
+          }, 2000);
+        } catch (err) {
+          alert('No se pudo copiar automáticamente. Selecciona y copia manualmente.');
+        }
+      }));
+
+      // Print functionality
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // Toggle all solutions
+      const toggleAll = document.getElementById('toggleAll');
+      toggleAll.addEventListener('click', () => {
+        const sols = document.querySelectorAll('.solucion');
+        const anyHidden = Array.from(sols).some(s => !s.classList.contains('show'));
+        sols.forEach(s => s.classList.toggle('show', anyHidden));
+        
+        // Update button text and icons
+        document.querySelectorAll('.card .btn[data-id]').forEach(b => {
+          if (anyHidden) {
+            b.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar solución';
+            b.classList.add('success');
+          } else {
+            b.innerHTML = '<i class="fas fa-lightbulb"></i> Ver solución';
+            b.classList.remove('success');
+          }
+        });
+        
+        toggleAll.innerHTML = anyHidden ? 
+          '<i class="fas fa-eye-slash"></i> Ocultar todas las soluciones' : 
+          '<i class="fas fa-eye"></i> Mostrar todas las soluciones';
+          
+        // Reprocess MathJax if showing all solutions
+        if (anyHidden && typeof MathJax !== 'undefined') {
+          MathJax.typeset();
+        }
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', toggleDarkMode);
+      
+      // Check for saved theme preference
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.querySelector('#themeToggle i').className = 'fas fa-sun';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
